@@ -1,0 +1,138 @@
+# Sorteador de Amigo Secreto
+
+Um aplicativo web simples e intuitivo para organizar sorteios de amigo secreto. Perfeito para festas, eventos corporativos ou confraternizações familiares.
+
+![jogo do amigo secreto](amigo_secreto.png)
+
+# Funcionalidades
+
+- Adicionar participantes de forma dinâmica
+- Sorteio aleatório sem repetições
+- Múltiplos sorteios até esgotar todos os participantes
+- Reset automático quando todos forem sorteados
+- Interface simples e responsiva
+- Validações para evitar erros
+
+# Como usar
+
+1. Adicionar Participantes
+
+- Digite o nome de um amigo no campo de entrada
+- Clique no botão "Adicionar" ou pressione Enter
+- O nome aparecerá na lista de participantes
+- Repita até adicionar todos os participantes
+
+![adicionando participantes](adicionar_participantes.png)
+
+2. Realizar Sorteio
+
+- Clique no botão "Sortear Amigo"
+- O sistema escolherá aleatoriamente um participante
+- O resultado será exibido na tela
+- Continue sorteando até todos serem escolhidos
+
+![realizando o sorteio](realizar_sorteio.png)
+
+3. Reset Automático
+
+Quando todos os participantes forem sorteados, o sistema se reinicia automaticamente
+As listas são limpas e você pode começar um novo sorteio
+
+# Tecnologias Utilizadas
+
+HTML5 - Estrutura da página
+CSS3 - Estilização (não incluído neste código)
+JavaScript Vanilla - Lógica do aplicativo
+
+# Estrutura do Código
+
+- Variáveis Globais
+- let listaDeAmigos = []; // Lista de todos os participantes
+- let listaNomeSorteados = []; // Lista dos já sorteados
+
+- Funções Principais
+- adicionarAmigo()
+
+- Captura o nome digitado
+- Valida se não está vazio
+- Adiciona à lista de participantes
+- Exibe na interface
+- Limpa o campo de entrada
+
+- sortearAmigo()
+- Gera número aleatório
+- Seleciona participante correspondente
+- Verifica se já foi sorteado
+- Exibe resultado ou sorteia novamente
+- Gerencia reset automático
+
+- exibirTextoNaTela(texto)
+- Adiciona nomes à lista visual
+- Mantém histórico de participantes
+
+Estrutura HTML Necessária
+O código JavaScript espera os seguintes elementos HTML:
+html<!-- Campo de entrada para nomes -->
+<input type="text" id="amigo" placeholder="Digite o nome do amigo">
+
+<!-- Botão para adicionar (deve chamar adicionarAmigo()) -->
+
+<button onclick="adicionarAmigo()">Adicionar</button>
+
+<!-- Botão para sortear (deve chamar sortearAmigo()) -->
+
+<button onclick="sortearAmigo()">Sortear Amigo</button>
+
+<!-- Lista onde aparecerão os nomes -->
+<ul id="listaAmigos"></ul>
+
+<!-- Área onde aparecerá o resultado -->
+<div id="resultado"></div>
+Fluxo de Funcionamento
+1. Usuário digita nome → Validação → Adiciona à lista
+                           ↓
+2. Lista atualizada na tela ← Nome adicionado ao array
+                           ↓
+3. Sorteio → Gera índice aleatório → Seleciona nome
+                           ↓
+4. Verifica repetição → Se repetido: sorteia novamente
+                     → Se novo: exibe resultado
+                           ↓
+5. Adiciona à lista de sorteados → Verifica se acabou
+                                 → Se acabou: reset automático
+
+# Principais Algoritmos
+
+- Geração de Número Aleatório:
+- let numeroSorteado = Math.floor(Math.random() \* listaDeAmigos.length);
+
+- Prevenção de Repetições:
+- Usa recursão para sortear novamente se o nome já foi escolhido
+- Mantém lista separada dos já sorteados
+
+- Reset Inteligente:
+- Detecta quando todos foram sorteados
+- Limpa automaticamente todas as listas
+
+- Validações Implementadas:
+- Campo vazio: Impede adicionar nomes vazios ou só com espaços
+- Lista vazia: Impede sortear sem participantes
+- Repetições: Evita sortear o mesmo nome duas vezes
+- Reset automático: Reinicia quando necessário
+
+- Tratamento de Erros:
+- Campo vazio: Exibe alerta solicitando nome válido
+- Lista vazia: Alerta para adicionar participantes antes de sortear
+- Recursão segura: Evita loops infinitos com validações
+
+# Instalação
+
+- Clone ou baixe os arquivos do projeto
+- Crie um arquivo HTML com a estrutura necessária
+- Vincule o arquivo JavaScript
+- Abra no navegador
+- Não requer instalação de dependências externas
+
+# Licença
+
+Este projeto é de uso livre. Sinta-se à vontade para modificar e contribuir
